@@ -159,3 +159,17 @@ def get_audit_logs(limit: int = Query(50, description="Max logs to return")):
 @app.get("/audit-logs")
 def get_audit_logs_alias(limit: int = Query(50)):
     return get_audit_logs(limit=limit)
+
+from fastapi.responses import HTMLResponse
+
+@app.get("/status")
+def status():
+    return {"status": "ok"}
+
+@app.get("/", response_class=HTMLResponse)
+def serve_frontend():
+    """Serves the index.html frontend interface at the root URL."""
+    if os.path.exists("index.html"):
+        with open("index.html", "r", encoding="utf-8") as f:
+            return f.read()
+    return "<h1>AgentGuard UI (index.html not found in directory)</h1>"

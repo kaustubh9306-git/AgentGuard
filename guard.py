@@ -93,3 +93,29 @@ def verify_constraints(
     )
 
   return None
+
+
+if __name__ == "__main__":
+  user_intent = {
+      "hard_constraints": {
+          "max_price": 1200,
+          "min_storage_gb": 256,
+          "max_delivery_days": 5,
+      }
+  }
+  product = {
+      "price": 999,
+      "storage_gb": 512,
+      "delivery_days": 3,
+  }
+
+  print("validate_purchase:", validate_purchase(user_intent, product))
+  print(
+      "verify_constraints:",
+      verify_constraints(
+          price=1299,
+          delivery_days=7,
+          max_budget=1200,
+          max_delivery_days=5,
+      ),
+  )
